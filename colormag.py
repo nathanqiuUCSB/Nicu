@@ -104,7 +104,7 @@ def draw_waveform(panel, signal, box, color, label, step_label=""):
     ph = y2 - y1 - 24
     pts = []
     for i, v in enumerate(sig):
-        px = x1 + 8 + int(i / (len(sig)-1) * pw)
+        px = x1 + 8 + int(i / (max(len(sig)-1, 1)) * pw)
         py = y2 - 8 - int((v - mn) / rng * ph)
         pts.append((px, py))
     for i in range(len(pts)-1):
@@ -182,7 +182,7 @@ def draw_rgb_bars(panel, rgb_buffer, box):
         oy = y1 + 20 + ch * ph
         pts = []
         for i, v in enumerate(sig):
-            px = x1 + 8 + int(i/(len(sig)-1)*pw)
+            px = x1 + 8 + int(i/(max(len(sig)-1, 1))*pw)
             py = oy + ph - 4 - int((v-mn)/rng*(ph-8))
             pts.append((px, py))
         for i in range(len(pts)-1):
@@ -206,7 +206,7 @@ detector = vision.FaceLandmarker.create_from_options(options)
 # -----------------------------
 # State
 # -----------------------------
-cap = cv2.VideoCapture(0)
+cap = cv2.VideoCapture(1)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, CAM_W)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, CAM_H)
 
